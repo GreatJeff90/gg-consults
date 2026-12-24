@@ -215,6 +215,9 @@ const FAQS = [
   },
 ];
 
+const currentYear = new Date().getFullYear();
+const copyrightYears = currentYear > 2026 ? `2026–${currentYear}` : `${currentYear}`;
+
 export default function HomePage() {
   const prefersReducedMotion = useReducedMotion();
   const heroRef = useRef<HTMLElement | null>(null);
@@ -1208,7 +1211,7 @@ export default function HomePage() {
             className="mt-6 flex flex-col justify-between gap-2 text-xs sm:flex-row"
             style={{ color: COLORS.darkMuted }}
           >
-            <span>© 2026 Godfred Godwin Consults.</span>
+            <span>© {copyrightYears} Godfred Godwin Consults.</span>
             <span>Technology & Business Consulting</span>
           </div>
         </div>
