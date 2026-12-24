@@ -1,7 +1,11 @@
 "use client";
 
 import React, { useRef, useState, type FormEvent } from "react";
-import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Instrument_Serif,
+  La_Belle_Aurore,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import {
   motion,
   AnimatePresence,
@@ -43,6 +47,13 @@ const serif = Instrument_Serif({
   display: "swap",
 });
 
+const signature = La_Belle_Aurore({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-signature",
+  display: "swap",
+});
+
 const COLORS = {
   bg: "#FCFCFB",
   surface: "#F4F4F1",
@@ -59,11 +70,11 @@ const COLORS = {
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 26 },
+  hidden: { opacity: 0, y: 44 },
   visible: (delay: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.68, delay, ease: EASE_OUT },
+    transition: { duration: 0.72, delay, ease: EASE_OUT },
   }),
 };
 
@@ -71,17 +82,17 @@ const fadeIn: Variants = {
   hidden: { opacity: 0 },
   visible: (delay: number = 0) => ({
     opacity: 1,
-    transition: { duration: 0.72, delay, ease: EASE_OUT },
+    transition: { duration: 0.65, delay, ease: EASE_OUT },
   }),
 };
 
 const scaleReveal: Variants = {
-  hidden: { opacity: 0, scale: 0.965, y: 22 },
+  hidden: { opacity: 0, scale: 0.93, y: 36 },
   visible: (delay: number = 0) => ({
     opacity: 1,
     scale: 1,
     y: 0,
-    transition: { duration: 0.75, delay, ease: EASE_OUT },
+    transition: { duration: 0.78, delay, ease: EASE_OUT },
   }),
 };
 
@@ -226,7 +237,7 @@ export default function HomePage() {
   const viewProps = {
     initial: prefersReducedMotion ? false : ("hidden" as const),
     whileInView: "visible" as const,
-    viewport: { once: true, amount: 0.18 as const },
+    viewport: { once: true, amount: 0.12 as const },
   };
 
   const selectServiceAndScroll = (serviceName: string) => {
@@ -253,7 +264,7 @@ export default function HomePage() {
   return (
     <div
       id="home"
-      className={`${sans.variable} ${serif.variable} min-h-screen overflow-x-clip font-[family-name:var(--font-sans)] antialiased selection:bg-[#1F42B8]/15 selection:text-[#121316]`}
+      className={`${sans.variable} ${serif.variable} ${signature.variable} min-h-screen overflow-x-clip font-[family-name:var(--font-sans)] antialiased selection:bg-[#1F42B8]/15 selection:text-[#121316]`}
       style={{ backgroundColor: COLORS.bg, color: COLORS.ink }}
     >
       {/* Scroll progress hairline */}
@@ -285,10 +296,12 @@ export default function HomePage() {
         }}
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:h-20">
-          <a href="#home" className="flex items-baseline gap-2.5">
-            <span className="font-[family-name:var(--font-serif)] text-2xl tracking-tight">
-              GG<span style={{ color: COLORS.accent }}>.</span>
-            </span>
+          <a href="#home" className="flex items-center gap-3">
+            <img
+              src="/logo.jpeg"
+              alt="Godfred Godwin Consults logo"
+              className="h-9 w-9 rounded-full object-cover sm:h-10 sm:w-10"
+            />
             <span
               className="text-[11px] font-medium tracking-[0.18em] uppercase"
               style={{ color: COLORS.muted }}
@@ -440,7 +453,7 @@ export default function HomePage() {
             {/* Left-constrained typography column so it never touches the right-half portrait */}
             <div className="max-w-xl lg:max-w-[48%]">
               <motion.h1
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 26 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.72, delay: 0.06, ease: EASE_OUT }}
                 className="font-[family-name:var(--font-serif)] text-5xl leading-[1.01] font-normal tracking-[-0.02em] sm:text-6xl lg:text-[78px]"
@@ -454,18 +467,18 @@ export default function HomePage() {
               </motion.h1>
 
               <motion.p
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.16, ease: EASE_OUT }}
                 className="mt-7 max-w-md text-base leading-relaxed text-[#5A5D66] sm:text-lg sm:text-[#22242A]"
               >
-                From the first idea to the systems behind your business. Turn
-                ambition into purposeful software, connected workflows, and a
-                clear growth path.
+                I help founders and growing businesses build software, automate
+                workflows, and turn business ideas into practical digital
+                products.
               </motion.p>
 
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.24, ease: EASE_OUT }}
                 className="mt-8 flex flex-wrap items-center gap-5"
@@ -490,7 +503,7 @@ export default function HomePage() {
               </motion.div>
 
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.34, ease: EASE_OUT }}
                 className="mt-12 inline-flex flex-col gap-0.5 border-l-2 pl-4"
@@ -503,16 +516,16 @@ export default function HomePage() {
                   Godfred Godwin
                 </strong>
                 <span className="text-xs tracking-wide text-[#5A5D66] sm:text-[#22242A]">
-                  Software · SaaS · Architecture · CRM · Growth
+                  Building technology. Growing businesses.
                 </span>
               </motion.div>
             </div>
 
             {/* Mobile-only portrait rendered clearly after the text */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.38, ease: EASE_OUT }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 24, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.72, delay: 0.36, ease: EASE_OUT }}
               className="relative mt-10 overflow-hidden rounded-2xl bg-[#FCFCFB] sm:hidden"
             >
               <img
@@ -522,18 +535,18 @@ export default function HomePage() {
               />
             </motion.div>
 
-            {/* Hairline Value Strip */}
+            {/* Hairline Value Strip with clearer desktop background */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.42, ease: EASE_OUT }}
-              className="mt-10 grid grid-cols-1 gap-8 border-t border-[#E4E4DF] pt-7 sm:mt-14 sm:grid-cols-3 sm:border-[rgba(18,19,22,0.16)]"
+              className="mt-10 grid grid-cols-1 gap-8 border-t border-[#E4E4DF] pt-7 sm:mt-14 sm:grid-cols-3 sm:rounded-2xl sm:border sm:border-white/30 sm:bg-[#FCFCFB]/90 sm:px-7 sm:py-6 sm:shadow-sm sm:backdrop-blur-md"
             >
               <div>
                 <p className="text-sm font-semibold" style={{ color: COLORS.ink }}>
                   Strategy & Discovery
                 </p>
-                <p className="mt-1 text-xs text-[#5A5D66] sm:text-[#22242A]">
+                <p className="mt-1 text-xs text-[#5A5D66]">
                   Scope, MVP roadmaps, and business alignment
                 </p>
               </div>
@@ -541,7 +554,7 @@ export default function HomePage() {
                 <p className="text-sm font-semibold" style={{ color: COLORS.ink }}>
                   Purpose-Built Engineering
                 </p>
-                <p className="mt-1 text-xs text-[#5A5D66] sm:text-[#22242A]">
+                <p className="mt-1 text-xs text-[#5A5D66]">
                   Web apps, SaaS platforms, and enterprise tools
                 </p>
               </div>
@@ -549,7 +562,7 @@ export default function HomePage() {
                 <p className="text-sm font-semibold" style={{ color: COLORS.ink }}>
                   Connected Operations
                 </p>
-                <p className="mt-1 text-xs text-[#5A5D66] sm:text-[#22242A]">
+                <p className="mt-1 text-xs text-[#5A5D66]">
                   CRM automations and clean handover
                 </p>
               </div>
@@ -568,10 +581,9 @@ export default function HomePage() {
             <motion.p
               variants={fadeUp}
               custom={0.05}
-              className="font-[family-name:var(--font-serif)] text-2xl tracking-tight sm:text-3xl"
+              className="font-[family-name:var(--font-serif)] text-xl tracking-tight sm:text-3xl"
             >
-              Building technology.{" "}
-              <em className="italic text-white/70">Growing businesses.</em>
+              Software · SaaS · Architecture · CRM · Growth
             </motion.p>
             <motion.span
               variants={fadeUp}
@@ -629,7 +641,7 @@ export default function HomePage() {
                   {...viewProps}
                   variants={fadeUp}
                   custom={idx * 0.12}
-                  whileHover={prefersReducedMotion ? undefined : { y: -4 }}
+                  whileHover={prefersReducedMotion ? undefined : { y: -5 }}
                   transition={{ duration: 0.25, ease: EASE_OUT }}
                 >
                   <div className="flex items-center justify-between">
@@ -666,14 +678,14 @@ export default function HomePage() {
             style={{ backgroundColor: COLORS.surface }}
           >
             <motion.div
-              whileHover={prefersReducedMotion ? undefined : { scale: 1.015 }}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.02 }}
               transition={{ duration: 0.45, ease: EASE_OUT }}
               className="overflow-hidden rounded-xl lg:col-span-5"
             >
               <img
                 src="/image1.jpeg"
                 alt="Godfred Godwin advisory and systems consultation"
-                className="aspect-[4/5] w-full object-cover object-[50%_26%]"
+                className="aspect-[4/5] w-full object-cover object-top"
               />
             </motion.div>
 
@@ -762,7 +774,7 @@ export default function HomePage() {
                     {...viewProps}
                     variants={fadeUp}
                     custom={(idx % 3) * 0.09}
-                    whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+                    whileHover={prefersReducedMotion ? undefined : { y: -4 }}
                     transition={{ duration: 0.25, ease: EASE_OUT }}
                     className="group flex flex-col justify-between border-b py-10 md:pr-10 lg:px-8 lg:first:pl-0 lg:[&:nth-child(4)]:pl-0"
                     style={{ borderColor: COLORS.line }}
@@ -844,7 +856,7 @@ export default function HomePage() {
                     {...viewProps}
                     variants={fadeUp}
                     custom={idx * 0.1}
-                    whileHover={prefersReducedMotion ? undefined : { x: 6 }}
+                    whileHover={prefersReducedMotion ? undefined : { x: 8 }}
                     transition={{ duration: 0.22, ease: EASE_OUT }}
                     className="grid grid-cols-1 gap-3 border-b py-8 sm:grid-cols-12 sm:items-baseline"
                     style={{ borderColor: COLORS.line }}
@@ -886,7 +898,7 @@ export default function HomePage() {
                 className="font-[family-name:var(--font-serif)] text-4xl leading-[1.08] font-normal sm:text-5xl"
                 style={{ color: COLORS.ink }}
               >
-                Got questions? Here’s the answers.
+                Got questions? Here are the answers.
               </h2>
             </motion.div>
 
@@ -978,14 +990,14 @@ export default function HomePage() {
                 </p>
 
                 <motion.div
-                  whileHover={prefersReducedMotion ? undefined : { scale: 1.015 }}
+                  whileHover={prefersReducedMotion ? undefined : { scale: 1.02 }}
                   transition={{ duration: 0.45, ease: EASE_OUT }}
                   className="mt-8 overflow-hidden rounded-2xl"
                 >
                   <img
                     src="/image2.jpeg"
                     alt="Godfred Godwin portrait in navy consultation banner"
-                    className="h-72 w-full object-cover object-[50%_26%]"
+                    className="h-80 w-full object-cover object-[50%_8%] sm:h-96"
                   />
                 </motion.div>
               </div>
@@ -1129,8 +1141,10 @@ export default function HomePage() {
 
       {/* Dark Minimalist Footer */}
       <motion.footer
-        {...viewProps}
-        variants={fadeIn}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.65, ease: EASE_OUT }}
         className="px-6 pt-16 pb-10 text-white"
         style={{ backgroundColor: COLORS.dark }}
       >
@@ -1140,10 +1154,12 @@ export default function HomePage() {
             style={{ borderColor: COLORS.darkLine }}
           >
             <div>
-              <span className="font-[family-name:var(--font-serif)] text-3xl tracking-tight">
-                GG<span className="text-white/50">.</span>
-              </span>
-              <p className="mt-2 text-sm" style={{ color: COLORS.darkMuted }}>
+              <img
+                src="/logo.jpeg"
+                alt="Godfred Godwin Consults logo"
+                className="h-11 w-11 rounded-full object-cover"
+              />
+              <p className="mt-3 text-sm" style={{ color: COLORS.darkMuted }}>
                 Building technology. Growing businesses.
               </p>
             </div>
@@ -1169,19 +1185,27 @@ export default function HomePage() {
             </div>
           </div>
 
-          <motion.div
-            {...viewProps}
-            variants={fadeUp}
-            custom={0.12}
-            className="mt-10 overflow-hidden select-none"
-          >
-            <p className="text-center font-[family-name:var(--font-serif)] text-5xl tracking-[-0.02em] text-white/[0.08] sm:text-8xl md:text-9xl">
-              Godfred Godwin
-            </p>
-          </motion.div>
+          {/* Animated handwritten signature name */}
+          <div className="mt-12 flex justify-center overflow-hidden py-6 select-none">
+            <motion.div
+              initial={prefersReducedMotion ? false : { width: 0, opacity: 0.25 }}
+              whileInView={{ width: "auto", opacity: 1 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{
+                duration: 1.9,
+                delay: 0.15,
+                ease: [0.25, 1, 0.5, 1],
+              }}
+              className="overflow-hidden whitespace-nowrap"
+            >
+              <p className="px-4 text-center font-[family-name:var(--font-signature)] text-5xl leading-relaxed tracking-wide text-white/95 sm:text-7xl md:text-8xl">
+                Godfred Godwin
+              </p>
+            </motion.div>
+          </div>
 
           <div
-            className="mt-8 flex flex-col justify-between gap-2 text-xs sm:flex-row"
+            className="mt-6 flex flex-col justify-between gap-2 text-xs sm:flex-row"
             style={{ color: COLORS.darkMuted }}
           >
             <span>© 2026 Godfred Godwin Consults.</span>

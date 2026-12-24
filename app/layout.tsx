@@ -20,7 +20,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "Godfred Godwin Consults | Technology & Business Consulting",
   icons: {
-    icon: "/favicon.svg",
+    icon: "/logo.jpeg",
   },
   description:
     "From the first idea to the systems behind your business. Purposeful software development, SaaS, enterprise systems, architecture, CRM integrations, and business growth consulting.",
