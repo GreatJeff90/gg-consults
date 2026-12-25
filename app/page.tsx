@@ -1189,7 +1189,7 @@ export default function HomePage() {
           </div>
 
           {/* Animated handwritten signature name */}
-          <div className="mt-12 flex justify-center overflow-hidden py-6 select-none">
+          <div className="mt-10 flex justify-center overflow-hidden py-4 select-none sm:mt-12 sm:py-6">
             <motion.div
               initial={prefersReducedMotion ? false : { width: 0, opacity: 0.25 }}
               whileInView={{ width: "auto", opacity: 1 }}
@@ -1199,9 +1199,9 @@ export default function HomePage() {
                 delay: 0.15,
                 ease: [0.25, 1, 0.5, 1],
               }}
-              className="overflow-hidden whitespace-nowrap"
+              className="max-w-full overflow-hidden whitespace-nowrap"
             >
-              <p className="px-4 text-center font-[family-name:var(--font-signature)] text-5xl leading-relaxed tracking-wide text-white/95 sm:text-7xl md:text-8xl">
+              <p className="px-2 text-center font-[family-name:var(--font-signature)] text-[10vw] leading-relaxed tracking-wide text-white/95 sm:px-4 sm:text-6xl md:text-8xl">
                 Godfred Godwin
               </p>
             </motion.div>
